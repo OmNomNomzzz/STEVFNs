@@ -19,9 +19,9 @@ from Code.Flows import Supergrid_Flows
 
 
 #### Define Input Files ####
-case_study_name = "Autarky_Case_Study"
+# case_study_name = "Autarky_Case_Study"
 # case_study_name = "Xlinks_Case_Study" 
-# case_study_name = "Xlinks_EXT_Case_Study"
+case_study_name = "Xlinks_EXT_Case_Study"
 
 
 base_folder = os.path.dirname(__file__)
@@ -32,7 +32,7 @@ network_structure_filename = os.path.join(case_study_folder, "Network_Structure.
 
 
 ### Read Input Files ###
-
+# 
 network_structure_df = pd.read_csv(network_structure_filename)
 
 
@@ -77,7 +77,7 @@ for counter1 in range(len(scenario_folders_list)):
     
     
     # my_network.solve_problem()
-    my_network.problem.solve(solver = cp.ECOS, warm_start=True, max_iters=10000, ignore_dpp=True)
+    my_network.problem.solve(solver = cp.CLARABEL, max_iter=10000)
     
     end_time = time.time()
     
